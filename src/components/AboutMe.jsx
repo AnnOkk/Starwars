@@ -4,21 +4,38 @@ import {useEffect, useState} from "react";
 const AboutMe = () => {
     const [hero, setHero] = useState();
     useEffect(() => {
-        fetch(`${base_url}/v1/peoples/1`)
-            .then(response => response.json())
-            .then(data => {
-                const info = {
-                    name: data.name,
-                    gender: data.gender,
-                    birth_year: data.birth_year,
-                    height: data.height,
-                    mass: data.mass,
-                    hair_color: data.hair_color,
-                    skin_color: data.skin_color,
-                    eye_color: data.eye_color
-                }
-                setHero(info);
-            })
+        const about_me =  localStorage.getItem("about_me");
+        const aboutMeDate = localStorage.getItem("about_meDate");
+
+        const now = new Date();
+        if (about_me && aboutMeDate) {
+            const SavedTime = new Date(aboutMeDate);
+            const diff = ( now - SavedTime )/(1000*60*60*24);
+            if(diff<30)
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setHero(JSON.parse(about_me)) // poluchaem data!!!!slovo get
+        }else{
+            fetch(`${base_url}/v1/peoples/1`)
+                .then(response => response.json())
+                .then(data => {
+                    const info = {
+                        name: data.name,
+                        gender: data.gender,
+                        birth_year: data.birth_year,
+                        height: data.height,
+                        mass: data.mass,
+                        hair_color: data.hair_color,
+                        skin_color: data.skin_color,
+                        eye_color: data.eye_color
+                    }
+                    setHero(info);//
+                    localStorage.setItem("about_me", JSON.stringify(info)); //set!!!!!berem dannye v json
+                    localStorage.setItem('about_meDate', now.toISOString());
+
+                })
+        }
+
+
     }, [])
 
     return (
