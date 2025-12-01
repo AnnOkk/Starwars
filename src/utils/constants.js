@@ -20,3 +20,14 @@ All nine films, collectively referred to as the "Skywalker Saga", were nominated
 // export const clCont = 'h-[200px]'
 export const labelD = 'w-full text-label'
 export const repeated = `w-full p-3 border border-grey2 rounded-[4px] box-border mt-1.5 mb-[16px] resize-y `; //
+
+export const fields = [
+    { label: "name", key: "name" },
+    { label: "gender", key: "gender" },
+    { label: "birth year", key: "birth_year" },
+    { label: "height", key: "height" },
+    { label: "mass", key: "mass" },
+    { label: "hair color", key: "hair_color" },
+    { label: "skin color", key: "skin_color" },
+    { label: "eye color", key: "eye_color" },
+];
