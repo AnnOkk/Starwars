@@ -2,12 +2,17 @@ import {base_url, period_month} from "../utils/constants.js";
 import {useEffect, useState} from "react";
 
 const AboutMe = () => {
-    const [hero, setHero] = useState();
+    const savedData = JSON.parse(localStorage.getItem("hero"));
+    const [hero, setHero] = useState(savedData ? savedData.payload:null);//1
+
+    const [loading, setLoading] = useState(!savedData);
+
     useEffect(() => {
-        const hero = JSON.parse(localStorage.getItem("hero"));
-        if (hero && ((Date.now() - hero.timestamp) < period_month)) {
-            setHero(hero.payload);
-        } else {
+
+        if (savedData && ((Date.now() - savedData.timestamp) < period_month)) {
+            return;
+         }
+
             fetch(`${base_url}/v1/peoples/1`)
                 .then(response => response.json())
                 .then(data => {
@@ -26,9 +31,13 @@ const AboutMe = () => {
                         payload: info,
                         timestamp: Date.now()
                     }));
+                    setLoading(false);
                 })
-        }
-    }, [])
+
+    }, [savedData]);
+    if (loading) {
+        return <p> Loading </p> //!!!!tailwind
+    }
 
     return (
         <>
