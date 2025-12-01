@@ -42,15 +42,15 @@ const AboutMe = () => {
     return (
         <>
             {(!!hero) &&
-                <div className='fs-2 lh-lg text-justify ms-5'>
-                    <p><span className='display-3'>name:</span> {hero.name}</p>
-                    <p><span className='display-3'>gender:</span> {hero.gender}</p>
-                    <p><span className='display-3'>birth year:</span> {hero.birth_year}</p>
-                    <p><span className='display-3'>height:</span> {hero.height}</p>
-                    <p><span className='display-3'>mass:</span> {hero.mass}</p>
-                    <p><span className='display-3'>hair color:</span> {hero.hair_color}</p>
-                    <p><span className='display-3'>skin color:</span> {hero.skin_color}</p>
-                    <p><span className='display-3'>eye color:</span> {hero.eye_color}</p>
+                <div className='text-2xl leading-loose text-justify ml-5'>
+                    <p><span className='text-[3rem] leading-[1.2] font-bold'>name:</span> {hero.name}</p>
+                    <p><span className='text-[3rem] leading-[1.2] font-bold'>gender:</span> {hero.gender}</p>
+                    <p><span className='text-[3rem] leading-[1.2] font-bold'>birth year:</span> {hero.birth_year}</p>
+                    <p><span className='text-[3rem] leading-[1.2] font-bold'>height:</span> {hero.height}</p>
+                    <p><span className='text-[3rem] leading-[1.2] font-bold'>mass:</span> {hero.mass}</p>
+                    <p><span className='text-[3rem] leading-[1.2] font-bold'>hair color:</span> {hero.hair_color}</p>
+                    <p><span className='text-[3rem] leading-[1.2] font-bold'>skin color:</span> {hero.skin_color}</p>
+                    <p><span className='text-[3rem] leading-[1.2] font-bold'>eye color:</span> {hero.eye_color}</p>
                 </div>
             }
         </>

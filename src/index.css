@@ -8,6 +8,17 @@
     --color-grey: rgba(60, 69, 67, 0.6);
     --color-red: rgba(204, 3, 35, 0.5);
     --shadow-hero: 0.6rem 0.6rem 0.6rem var(--color-grey);
+
+    --color-container: #f2f2f2;
+    --color-button:#04AA6D;
+    --color-button-hover: #45a049;
+    --color-label: rgba(204, 3, 35, 0.5);
+    --color-grey2:#ccc;
+
+
+
+
+
 }
 
 @layer base {
