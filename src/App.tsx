@@ -2,19 +2,23 @@
 import Header from "./components/Header.tsx";
 import Main from "./components/Main.tsx";
 import Footer from "./components/Footer.tsx";
+import { aboutContext } from "./utils/context.ts";
 import {useState} from "react";
-import {navItems} from "./utils/constants.ts";
-import {SWContext} from "./utils/context.ts";
+
 
 function App() {
-    const [page, setPage] = useState(navItems[0]);
+    const [heroId, setHeroId ] = useState< string|null >(); //!
 
     return (
         <div className={'mx-2'}>
-            <SWContext value={{page, changePage: setPage}}>
+
+            <aboutContext.Provider value={{heroId:heroId||null,setHeroId}}>
+
                 <Header/>
                 <Main/>
-            </SWContext>
+
+            </aboutContext.Provider>
+
             <Footer/>
         </div>
     )
