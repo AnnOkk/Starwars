@@ -1,10 +1,15 @@
 import {characters, period_month} from "../utils/constants.ts";
-import {useEffect, useState} from "react";
+import { useEffect, useState} from "react";
 import ErrorPage from "./ErrorPage.tsx";
 import {useValidHero} from "../hooks/customHooks.ts";
 
+
 const AboutMe = () => {
     const {isHeroValid, heroId} = useValidHero();
+
+
+
+
     const [hero, setHero] = useState(() => {
         const hero = JSON.parse(localStorage.getItem(heroId)!);
         if (hero && ((Date.now() - hero.timestamp) < period_month)) {
@@ -13,6 +18,12 @@ const AboutMe = () => {
     });
 
     useEffect(() => {
+        // if(heroId in characters){
+        //     changeHero(heroId)
+        //     setIsHeroValid(true)
+        // } else{
+        //     setIsHeroValid(false)}
+
         if (isHeroValid && !hero) {
             fetch(`${characters[heroId].url}`)
                 .then(response => response.json())

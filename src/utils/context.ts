@@ -4,5 +4,7 @@ import type {SWContextValue} from "./types";
 
 export const SWContext = createContext<SWContextValue>({
     hero: defaultHero,
-    changeHero: (hero: string) => console.log(hero)
+    changeHero: (hero: string) => console.log(hero),
+    isHeroValid: true,
+    setIsHeroValid:(isHeroValid:boolean)=> console.log(isHeroValid)
 });

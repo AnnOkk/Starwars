@@ -1,6 +1,8 @@
 export interface SWContextValue {
     hero: string;
     changeHero: (hero: string) => void;
+    isHeroValid: boolean;
+    setIsHeroValid: (isHeroValid:boolean) => void;
 }
 
 export interface Hero{
